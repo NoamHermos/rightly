@@ -4,6 +4,8 @@ Rightly adds intelligent Hebrew and Arabic right-to-left rendering to the offici
 
 For ChatGPT in Chrome, select **ChatGPT in Chrome** in the installer or **Repair RTL**. The Manifest V3 extension in [`src/chrome`](src/chrome/README.he.md) fixes Hebrew paragraphs, centers display math, and repairs Hebrew text inside formulas, boxes, and arrow labels. It runs only on ChatGPT and requires no desktop launcher, administrator rights, or Node.js.
 
+For long conversations, **Reading mode** opens a separate reading tab. It displays one question and answer at a time, loads long answers in sections, and keeps imported pairs and reading positions in a local Chrome cache.
+
 It detects RTL letters anywhere in a line, including lines that begin with an English word. Mixed-language messages, lists, tables, task titles, and interactive question panels are displayed in the correct reading direction, while inline code and English-only interface elements remain left-to-right. In GPT/Codex code blocks, each line containing a Hebrew letter is aligned right-to-left independently.
 
 ## Requirements
@@ -222,6 +224,7 @@ The Windows CI runs the desktop checks, repair-package verification, and Chrome 
 ./tests/chrome-install.test.ps1
 npm ci --prefix tests --ignore-scripts
 npm run --prefix tests test:chrome
+npm run --prefix tests test:reader
 ```
 
 The browser tests use installed Chrome on Windows. If Chrome is unavailable, install the test browser with `npm exec --prefix tests -- playwright install chromium`, or set `RIGHTLY_TEST_CHROME` to a Chrome/Chromium executable. Test outputs are saved under the ignored `out/chrome-rtl` directory.

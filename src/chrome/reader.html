@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>מצב קריאה · Rightly</title>
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <header class="top">
+    <a class="library" href="reader.html">Rightly</a>
+    <h1 id="title">מצב קריאה</h1>
+    <a id="source-link" hidden target="_blank" rel="noopener noreferrer">פתיחה ב־ChatGPT ↗</a>
+  </header>
+  <div class="layout" id="layout">
+    <aside class="sidebar" id="sidebar" hidden>
+      <div class="sidebar-head">
+        <h2>שאלות</h2>
+        <button type="button" id="toggle" aria-controls="navigation" aria-expanded="true">הסתרת שאלות</button>
+      </div>
+      <nav id="navigation" aria-label="מעבר בין שאלות"></nav>
+      <div class="actions">
+        <p id="status" role="status"></p>
+        <button type="button" id="refresh" hidden>עדכון מהשיחה</button>
+        <button type="button" id="stop" hidden>עצירת איסוף</button>
+        <button type="button" id="forget" hidden>מחיקת עותק מקומי</button>
+      </div>
+    </aside>
+    <main id="reading" tabindex="0" aria-label="שאלה ותשובה">
+      <div class="page" id="page"></div>
+    </main>
+  </div>
+  <script type="module" src="reader.js"></script>
+</body>
+</html>

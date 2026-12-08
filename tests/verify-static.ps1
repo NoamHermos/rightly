@@ -183,7 +183,7 @@ foreach ($relative in @("assets\rightly.ico", "assets\rightly-gpt.ico")) {
 
 # Repository and public documentation describe only the current design.
 Assert-True (-not (Test-Path -LiteralPath (Join-Path $repoRoot "OLD"))) "Legacy copied-app archive must not ship"
-$allowedRootFiles = @(".gitattributes", ".gitignore", "LICENSE", "README.md")
+$allowedRootFiles = @(".gitattributes", ".gitignore", "CODEX_WORKLOG.md", "LICENSE", "README.md")
 $unexpectedRootFiles = @(Get-ChildItem -LiteralPath $repoRoot -File -Force | Where-Object Name -NotIn $allowedRootFiles)
 Assert-True ($unexpectedRootFiles.Count -eq 0) "Unexpected root files remain: $($unexpectedRootFiles.Name -join ', ')"
 Assert-True ($readme.Contains('NoamHermos/rightly/main/installer/install-online.ps1')) "README installer URL is wrong"

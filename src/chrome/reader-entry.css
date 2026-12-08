@@ -1,0 +1,18 @@
+#rightly-reader-entry {
+  position: fixed;
+  inset-block-end: 1.2rem;
+  right: 1.35rem;
+  z-index: 100;
+  font: 600 13px/1.35 system-ui, sans-serif;
+  color: light-dark(#134e3b, #cef6e4);
+  background: light-dark(#f3fcf8, #163a30);
+  border: 1px solid light-dark(#8ab8a7, #549b82);
+  border-radius: .65rem;
+  padding: .5rem .75rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px #101b1820;
+}
+#rightly-reader-entry:hover { background: light-dark(#dff6eb, #245846); }
+@media (max-width: 720px) {
+  #rightly-reader-entry { top: 4rem; bottom: auto; right: .65rem; }
+}

@@ -12,7 +12,7 @@ const { chromium } = require("playwright");
   assert.equal(manifest.manifest_version, 3);
   assert.deepEqual(manifest.content_scripts[0].matches, ["https://chatgpt.com/*", "https://chat.openai.com/*"]);
   assert.equal(manifest.permissions, undefined);
-  assert.equal(manifest.background, undefined);
+  assert.deepEqual(manifest.background, { service_worker: "reader-worker.js", type: "module" });
   const output = path.join(repo, "out", "chrome-rtl");
   fs.mkdirSync(output, { recursive: true });
   const systemChrome = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";

@@ -78,6 +78,8 @@ function Install-RightlyChromeFiles {
         -not (Test-RightlyChromePackage $Destination)) { throw "Refusing to overwrite an unrelated directory: $Destination" }
     $manifest = Get-Content -LiteralPath (Join-Path $Source 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
     $references = @($manifest.content_scripts | ForEach-Object { $_.js; $_.css }) + @($manifest.icons.PSObject.Properties.Value)
+    $worker = Get-RightlyJsonProperty (Get-RightlyJsonProperty $manifest 'background') 'service_worker'
+    if ($worker) { $references += $worker }
     foreach ($relative in $references) {
         if (-not (Test-Path -LiteralPath (Get-RightlyChromeChildPath $Source $relative) -PathType Leaf)) {
             throw "Chrome package asset is missing: $relative"

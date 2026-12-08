@@ -29,7 +29,6 @@ jobs:
         shell: pwsh
         run: |
           npm ci --prefix tests --ignore-scripts
-          if (-not (Test-Path 'C:\Program Files\Google\Chrome\Application\chrome.exe')) {
-            npm exec --prefix tests -- playwright install chromium
-          }
+          npm exec --prefix tests -- playwright install chromium --no-shell
           npm run --prefix tests test:chrome
+          npm run --prefix tests test:reader
