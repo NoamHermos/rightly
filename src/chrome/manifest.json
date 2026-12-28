@@ -1,9 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Rightly for ChatGPT",
-  "version": "1.0.24",
-  "description": "תיקון כיוון העברית ומצב קריאה מקומי לשיחות ארוכות ב־ChatGPT.",
-  "background": { "service_worker": "reader-worker.js", "type": "module" },
+  "version": "1.0.25",
+  "description": "תיקון אוטומטי לכיוון וליישור עברית ב־ChatGPT, גם במשפטים שמתחילים במילה באנגלית.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -11,7 +10,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "Rightly — מצב קריאה",
+    "default_title": "Rightly — תיקון עברית ב־ChatGPT",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
@@ -21,8 +20,8 @@
   "content_scripts": [
     {
       "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
-      "css": ["chatgpt-rtl.css", "reader-entry.css"],
-      "js": ["vendor/katex/katex.min.js", "vendor/katex/base-metrics.js", "hebrew-math.js", "chatgpt-rtl.js", "reader-content.js", "reader-entry.js"],
+      "css": ["chatgpt-rtl.css"],
+      "js": ["vendor/katex/katex.min.js", "vendor/katex/base-metrics.js", "hebrew-math.js", "chatgpt-rtl.js"],
       "run_at": "document_idle"
     }
   ]
