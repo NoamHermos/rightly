@@ -11,6 +11,20 @@
   unicode-bidi: isolate !important;
 }
 
+/* An English-only cell still belongs to its RTL table. Keep the cell itself RTL
+   so the site's logical padding separates it from the next column, and align it
+   with the column header. plaintext keeps the English text and its punctuation
+   left to right. The child selectors leave nested English tables alone. */
+table[data-rightly-chat-dir="rtl"] > :is(thead, tbody, tfoot) > tr > :is(td, th)[data-rightly-chat-dir="ltr"] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: plaintext !important;
+}
+
+table[data-rightly-chat-dir="rtl"] > :is(thead, tbody, tfoot) > tr > :is(td, th) > p[data-rightly-chat-dir="ltr"] {
+  text-align: right !important;
+}
+
 li[data-rightly-chat-dir] {
   list-style-position: outside;
 }

@@ -38,9 +38,43 @@ const { chromium } = require("playwright");
     for (const id of ["mixed", "mixed-item", "list", "table", "inline", "user-message", "composer", "composer-mixed", "math-paragraph"]) {
       await checkDirection(id, "rtl", "right");
     }
-    for (const id of ["english", "english-item", "english-cell", "code-only", "inline-code", "pre", "code", "composer-english", "stream"]) {
+    for (const id of ["english", "english-item", "english-table-cell", "code-only", "inline-code", "pre", "code", "composer-english", "stream"]) {
       await checkDirection(id, "ltr", "left");
     }
+    // English-only cells of an RTL table line up with their column header and
+    // keep the column gap, while the English text itself stays LTR.
+    for (const id of ["english-cell", "mixed-table-letter", "mixed-table-english"]) {
+      await checkDirection(id, "rtl", "right");
+    }
+    await checkDirection("mixed-table-paragraph", "ltr", "right");
+    const mixedTable = await page.locator("#mixed-table").evaluate(table => {
+      const textBox = cell => {
+        const range = document.createRange();
+        range.selectNodeContents(cell);
+        const rects = [...range.getClientRects()].filter(rect => rect.width);
+        return { left: Math.min(...rects.map(rect => rect.left)), right: Math.max(...rects.map(rect => rect.right)) };
+      };
+      const text = document.getElementById("mixed-table-english").firstChild;
+      const character = index => {
+        const range = document.createRange();
+        range.setStart(text, index);
+        range.setEnd(text, index + 1);
+        return range.getBoundingClientRect().left;
+      };
+      return {
+        rows: [...table.rows].map(row => [...row.cells].map(textBox)),
+        dotAfterText: character(text.length - 1) > character(text.length - 2)
+      };
+    });
+    for (const row of mixedTable.rows) {
+      for (let column = 0; column < row.length; column++) {
+        assert.ok(Math.abs(row[column].right - mixedTable.rows[0][column].right) <= 2,
+          `Column ${column} must line up with its header`);
+        if (column) assert.ok(row[column - 1].left - row[column].right >= 20, "Table columns must not touch");
+      }
+    }
+    assert.ok(mixedTable.dotAfterText, "The final dot of an English cell must stay on its right");
+    checks++;
     // ChatGPT's Word preview lives outside <main> and gives even Hebrew
     // paragraphs an explicit left alignment. Keep the document's table order.
     for (const id of ["word-header", "word-title", "word-paragraph", "word-cell-hebrew", "word-cell-mixed"]) {

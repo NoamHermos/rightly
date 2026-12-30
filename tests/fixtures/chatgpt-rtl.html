@@ -7,6 +7,8 @@
   main { max-width: 880px; margin: 32px auto; padding: 28px 40px; background: white; border-radius: 18px; }
   h1 { font-size: 28px; } p { margin: 16px 0; }
   table { width: 100%; border-collapse: collapse; } td, th { border: 1px solid #dce2eb; padding: 8px 14px; }
+  /* ChatGPT separates columns with inline-end padding only. */
+  #mixed-table td, #mixed-table th { border: 0; padding: 8px 0; padding-inline-end: 24px; text-align: start; }
   pre { padding: 16px; background: #eef1f6; border-radius: 8px; font: 16px/1.6 Consolas, monospace; }
   code { background: #eef1f6; } .ProseMirror { border: 1px solid #aebbd2; border-radius: 10px; padding: 12px 20px; }
   nav { padding: 10px; } .note { font-size: 16px; color: #53627d; }
@@ -26,6 +28,12 @@
     <p id="english" dir="auto">This paragraph stays left to right.</p>
     <ul id="list"><li id="mixed-item">Windows עובד גם עם עברית.</li><li id="english-item">English list item.</li></ul>
     <table id="table"><thead><tr><th>Feature תכונה</th><th>Status מצב</th></tr></thead><tbody><tr><td>RTL בעברית</td><td id="english-cell">Works</td></tr></tbody></table>
+    <table id="mixed-table"><thead><tr><th>סעיף</th><th>דרישת המרצה</th><th>מה אנחנו צריכים לעשות</th></tr></thead><tbody>
+      <tr><td id="mixed-table-letter">A</td><td id="mixed-table-english">Find all the minimal keys of R.</td><td>למצוא את כל המפתחות המינימליים של הרלציה המקורית</td></tr>
+      <tr><td>B</td><td><p id="mixed-table-paragraph">Decompose R into BCNF</p></td><td>לפרק את הרלציה לרלציות תקינות ללא אובדן מידע</td></tr>
+      <tr><td>C</td><td>Find all the minimal keys of every relation</td><td>למצוא את כל המפתחות המינימליים של כל רלציה סופית</td></tr>
+    </tbody></table>
+    <table id="english-table"><tbody><tr><td id="english-table-cell">Name</td><td>Value</td></tr></tbody></table>
     <p id="inline">npm הוא שם הפקודה: <code id="inline-code">npm install rightly</code></p>
     <p id="code-only">Use <code>שלום</code> as a value.</p>
     <pre id="pre"><code id="code">const message = "שלום";
